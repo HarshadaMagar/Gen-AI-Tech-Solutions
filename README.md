@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Gen AI Tech Solutions
 
 Responsive storefront for paid AI, Data, and Generative AI PDF study materials. The React frontend and Flask API live in separate folders and are connected through the `/api` development proxy.
@@ -67,3 +68,6 @@ python -m pytest backend\tests
 ```
 
 Real Razorpay payments and SMTP notifications require provider credentials; automated tests use local SQLite and do not contact either provider.
+=======
+# Gen-AI-Tech-Solutions
+>>>>>>> fb0ebb342f14f798fa63b2c3bb5e7397aa262ee1
