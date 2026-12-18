@@ -13,7 +13,7 @@ export const studyMaterials = [
     id: "python-programming",
     title: "Python Programming",
     subtitle: "Beginner to Advanced",
-    price: 499,
+    price: 1,
     originalPrice: null,
     rating: 4.8,
     students: "280+ students",

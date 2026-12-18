@@ -114,7 +114,7 @@ VALUES
     ('rag-agentic-ai', 'study_material', 'RAG to Agentic AI Engineering', '141 Topics',
      '141 Topics', 49900, NULL, 'PDF Notes', 4.9, '320+ students', TRUE),
     ('python-programming', 'study_material', 'Python Programming', 'Beginner to Advanced',
-     'Beginner to Advanced', 49900, NULL, 'PDF Notes', 4.8, '280+ students', TRUE),
+     'Beginner to Advanced', 100, NULL, 'PDF Notes', 4.8, '280+ students', TRUE),
     ('machine-learning', 'study_material', 'Machine Learning', 'Concepts, Algorithms & Projects',
      'Concepts, Algorithms & Projects', 49900, NULL, 'PDF Notes', 4.8, '210+ students', TRUE),
     ('langchain-langgraph', 'study_material', 'LangChain and LangGraph', 'Build AI Agents',
@@ -151,3 +151,8 @@ UPDATE `material`
 SET `pdf_filename` = 'python-programming.pdf'
 WHERE `slug` = 'python-programming'
   AND (`pdf_filename` IS NULL OR `pdf_filename` = '');
+
+UPDATE `material`
+SET `price_paise` = 100, `original_price_paise` = NULL
+WHERE `slug` = 'python-programming'
+  AND `kind` = 'study_material';

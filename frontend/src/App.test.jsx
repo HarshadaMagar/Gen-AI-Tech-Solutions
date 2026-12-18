@@ -5,7 +5,7 @@ import App from "./App.jsx";
 const { apiMock, materials } = vi.hoisted(() => {
   const materials = [
     { id: "rag-agentic-ai", title: "RAG to Agentic AI Engineering", subtitle: "141 Topics", price: 499, originalPrice: null, rating: 4.9, students: "320+ students", badge: "PDF Notes" },
-    { id: "python-programming", title: "Python Programming", subtitle: "Beginner to Advanced", price: 499, originalPrice: null, rating: 4.8, students: "280+ students", badge: "PDF Notes" },
+    { id: "python-programming", title: "Python Programming", subtitle: "Beginner to Advanced", price: 1, originalPrice: null, rating: 4.8, students: "280+ students", badge: "PDF Notes" },
     { id: "machine-learning", title: "Machine Learning", subtitle: "Concepts, Algorithms & Projects", price: 499, originalPrice: null, rating: 4.8, students: "210+ students", badge: "PDF Notes" },
     { id: "langchain-langgraph", title: "LangChain and LangGraph", subtitle: "Build AI Agents", price: 499, originalPrice: null, rating: 4.7, students: "180+ students", badge: "PDF Notes" },
     { id: "genai-interview-guide", title: "GenAI and LLM Interview Guide", subtitle: "100+ Q&A", price: 499, originalPrice: null, rating: 4.8, students: "250+ students", badge: "PDF Notes" },

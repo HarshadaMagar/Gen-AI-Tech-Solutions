@@ -27,7 +27,7 @@ def test_catalog_is_seeded_searchable_and_does_not_expose_pdf_paths(client):
     assert len(response.json["items"]) == 6
     assert [item["price"] for item in response.json["items"]] == [
         499,
-        499,
+        1,
         499,
         499,
         499,
@@ -36,6 +36,23 @@ def test_catalog_is_seeded_searchable_and_does_not_expose_pdf_paths(client):
     assert all(item["originalPrice"] is None for item in response.json["items"])
     assert "pdf_filename" not in response.json["items"][0]
     assert client.get("/api/materials?q=python").json["items"][0]["id"] == "python-programming"
+
+
+def test_seed_links_python_pdf_when_file_exists(app):
+    upload_folder = Path(app.config["UPLOAD_FOLDER"])
+    upload_folder.mkdir(parents=True, exist_ok=True)
+    (upload_folder / "python-programming.pdf").write_bytes(b"%PDF-1.4\n")
+
+    with app.app_context():
+        material = Material.query.filter_by(slug="python-programming").one()
+        db.session.delete(material)
+        db.session.commit()
+
+        seed_default_materials()
+
+        material = Material.query.filter_by(slug="python-programming").one()
+        assert material.price_paise == 100
+        assert material.pdf_filename == "python-programming.pdf"
 
 
 def test_handbooks_are_not_in_public_catalog_or_routes(client):
@@ -168,7 +185,7 @@ def test_cart_requires_authentication_and_uses_server_material(app, signed_in_cl
     )
 
     assert response.status_code == 200
-    assert response.json["total"] == 998
+    assert response.json["total"] == 2
     assert response.json["items"][0]["quantity"] == 2
     assert response.json["items"][0]["material"]["title"] == "Python Programming"
 

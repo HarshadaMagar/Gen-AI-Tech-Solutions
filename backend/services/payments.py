@@ -19,6 +19,15 @@ class PaymentProviderError(RuntimeError):
 def create_razorpay_order(amount_paise: int, receipt: str):
     key_id = current_app.config["RAZORPAY_KEY_ID"]
     key_secret = current_app.config["RAZORPAY_KEY_SECRET"]
+
+    current_app.logger.info
+    (
+    "Razorpay configuration: key_id_loaded=%s, secret_loaded=%s, key_prefix=%s",
+    bool(key_id),
+    bool(key_secret),
+    key_id[:9] if key_id else "missing"
+    )
+    
     if not key_id or not key_secret:
         raise PaymentConfigurationError("Razorpay is not configured on the server. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.")
 
@@ -59,7 +68,8 @@ def create_razorpay_order(amount_paise: int, receipt: str):
             description,
         )
         raise PaymentProviderError(
-            f"Razorpay rejected the order: {description}"
+            f"Razorpay rejected the order (HTTP {error.code}, "
+            f"code={code}, field={field}): {description}"
         ) from error
     except (URLError, TimeoutError) as error:
         current_app.logger.exception("Razorpay order creation failed")

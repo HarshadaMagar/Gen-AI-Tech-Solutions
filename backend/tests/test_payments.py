@@ -1,11 +1,44 @@
 import hashlib
 import hmac
 import json
+from io import BytesIO
+from urllib.error import HTTPError
 
 import pytest
 
 from backend.extensions import db
 from backend.models import CartItem, Material, Order, User
+from backend.services.payments import PaymentProviderError, create_razorpay_order
+
+
+def test_razorpay_rejection_surfaces_provider_diagnostic(app, monkeypatch):
+    body = json.dumps(
+        {
+            "error": {
+                "description": "Access Denied",
+                "code": "BAD_REQUEST_ERROR",
+                "field": "key_id",
+            }
+        }
+    ).encode()
+    error = HTTPError(
+        "https://api.razorpay.com/v1/orders",
+        403,
+        "Forbidden",
+        None,
+        BytesIO(body),
+    )
+
+    def reject_order(*_args, **_kwargs):
+        raise error
+
+    monkeypatch.setattr("backend.services.payments.urlopen", reject_order)
+
+    with app.app_context(), pytest.raises(
+        PaymentProviderError,
+        match=r"HTTP 403, code=BAD_REQUEST_ERROR, field=key_id",
+    ):
+        create_razorpay_order(100, "test-receipt")
 
 
 def _create_order(app, client, csrf_token, monkeypatch):
@@ -25,6 +58,7 @@ def _create_order(app, client, csrf_token, monkeypatch):
     )
     response = client.post("/api/orders", json={}, headers=headers)
     assert response.status_code == 201
+    assert response.json["payment"]["amount"] == 100
     return response.json["order"], headers
 
 

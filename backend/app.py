@@ -19,6 +19,10 @@ from .extensions import db, jwt, migrate
 from .models import User
 from .seed import seed_default_materials
 
+from razorpay_payment import (
+    create_razorpay_order,
+    verify_razorpay_payment
+)
 
 def _ensure_mysql_database(uri: str) -> None:
     url = make_url(uri)

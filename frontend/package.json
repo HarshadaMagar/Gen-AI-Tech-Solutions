@@ -4,11 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite frontend --config frontend/vite.config.js",
-    "dev:api": "python backend/run.py",
-    "build": "vite build frontend --config frontend/vite.config.js",
-    "preview": "vite preview frontend --config frontend/vite.config.js",
-    "test": "vitest run --config vitest.config.js --root frontend"
+    "dev": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js",
+    "test": "vitest run --config vitest.config.js"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync(join(process.cwd(), "frontend", "src", "index.css"), "utf8");
-const html = readFileSync(join(process.cwd(), "frontend", "index.html"), "utf8");
+const css = readFileSync(join(process.cwd(), "src", "index.css"), "utf8");
+const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
 
 function colorToken(name) {
   const match = css.match(new RegExp(`--color-${name}:\\s*(\\d+)\\s+(\\d+)\\s+(\\d+)\\s*;`));

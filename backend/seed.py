@@ -1,9 +1,13 @@
+from pathlib import Path
+
+from flask import current_app
+
 from .extensions import db
 from .models import Material
 
 DEFAULT_MATERIALS = [
     ("rag-agentic-ai", "RAG to Agentic AI Engineering", "141 Topics", 499, None, 4.9, "320+ students"),
-    ("python-programming", "Python Programming", "Beginner to Advanced", 499, None, 4.8, "280+ students"),
+    ("python-programming", "Python Programming", "Beginner to Advanced", 1, None, 4.8, "280+ students"),
     ("machine-learning", "Machine Learning", "Concepts, Algorithms & Projects", 499, None, 4.8, "210+ students"),
     ("langchain-langgraph", "LangChain and LangGraph", "Build AI Agents", 499, None, 4.7, "180+ students"),
     ("genai-interview-guide", "GenAI and LLM Interview Guide", "100+ Q&A", 499, None, 4.8, "250+ students"),
@@ -32,6 +36,11 @@ def seed_default_materials():
     for slug, title, subtitle, price, original_price, rating, students in DEFAULT_MATERIALS:
         if slug in existing_slugs:
             continue
+        pdf_filename = None
+        if slug == "python-programming":
+            candidate = Path(current_app.config["UPLOAD_FOLDER"]) / "python-programming.pdf"
+            if candidate.is_file():
+                pdf_filename = candidate.name
         db.session.add(
             Material(
                 slug=slug,
@@ -45,6 +54,7 @@ def seed_default_materials():
                 ),
                 rating=rating,
                 students=students,
+                pdf_filename=pdf_filename,
             )
         )
     existing_courses = {
